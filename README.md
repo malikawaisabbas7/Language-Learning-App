@@ -159,20 +159,21 @@ The application follows the MVVM architectural pattern, separating UI presentati
 ### Architecture Overview
 
 ```text
-UI Layer
-   |
-   | User interactions
-   v
-ViewModel
-   |
-   | StateFlow / Coroutines
-   v
-Repository
-   |
-   |---------------------|
-   v                     v
-Room Database       Firebase Services
-(Local Storage)     (Cloud Integration)
+                 UI Layer
+                    |
+                    v
+                ViewModel
+                    |
+              StateFlow / UI State
+                    |
+                    v
+                Repository
+                    |
+          ---------------------
+          |                   |
+          v                   v
+     Room Database       Firebase Services
+     (Local Data)        (Cloud Data)
 ```
 
 ### Project Structure
@@ -278,6 +279,12 @@ Add the required Poppins font files to:
 `app/src/main/res/font/`
 
 ### 4. Open in Android Studio
+
+./gradlew assembleDebug
+
+### For Windows:
+
+.\gradlew.bat assembleDebug
 
 - Open the cloned project.
 - Allow Gradle synchronization to complete.
