@@ -1,137 +1,345 @@
-# LinguaFlow — Language Learning App
+# 🌍 LinguaFlow — Language Learning Android App
 
-A production-structured Android app built with Kotlin, Jetpack Compose,
-Material 3, MVVM, Room, and Firebase (Auth + Firestore), matching the
-"Task 4: Language Learning App" brief.
+An interactive Android language-learning application designed to help users build vocabulary, practice lessons, improve their knowledge, and track daily learning progress.
 
-## ScreenShots of App
+Built using **Kotlin, Jetpack Compose, Material 3, MVVM, Room Database, and Firebase**.
 
-Home Screen
+![Platform](https://img.shields.io/badge/Platform-Android-green)
+![Language](https://img.shields.io/badge/Language-Kotlin-purple)
+![UI](https://img.shields.io/badge/UI-Jetpack%20Compose-blue)
+![Design](https://img.shields.io/badge/Design-Material%203-blueviolet)
+![Architecture](https://img.shields.io/badge/Architecture-MVVM-orange)
+![Min SDK](https://img.shields.io/badge/Min%20SDK-24-brightgreen)
 
-<img width="702" height="1600" alt="Home Screen" src="https://github.com/user-attachments/assets/7c293f03-1d00-45b1-82ba-85abbf69dea9" />
+---
 
-Add New Word Feature
+## 🎥 Live App Demo
 
-<img width="702" height="1600" alt="Add New Word" src="https://github.com/user-attachments/assets/13bc9e4f-b7ba-4f04-bf1a-b63bcb15a0e0" />
+<p align="center">
+  <img src="docs/demo.gif" width="300" alt="LinguaFlow language learning app demonstration">
+</p>
 
-Add New Word Dialogue
-<img width="702" height="1600" alt="New Word Dialoge" src="https://github.com/user-attachments/assets/baed4207-e51e-4586-86c7-3f473cfcf136" />
+---
 
-Language Selection 
+## 📸 App Screenshots
 
-<img width="702" height="1600" alt="Language Selection" src="https://github.com/user-attachments/assets/003865ba-9fb4-4008-8d27-a92ac080993b" />
+### Getting Started & Onboarding
 
-Language Level 
+| Home Screen | Language Selection | Learning Level |
+|---|---|---|
+| <img src="docs/screenshots/home.png" width="200" alt="Home screen"> | <img src="docs/screenshots/language-selection.png" width="200" alt="Language selection"> | <img src="docs/screenshots/language-level.png" width="200" alt="Language level"> |
 
-<img width="702" height="1600" alt="Langauge Level" src="https://github.com/user-attachments/assets/4df98002-d20d-4fde-bdff-e18e4925a1f0" />
+### Learning Experience
 
-Daily Learning Time of Language
+| Daily Lessons | Greetings | Daily Quiz |
+|---|---|---|
+| <img src="docs/screenshots/lessons.png" width="200" alt="Daily lessons"> | <img src="docs/screenshots/greetings.png" width="200" alt="Greetings lesson"> | <img src="docs/screenshots/quiz.png" width="200" alt="Daily quiz"> |
 
-<img width="702" height="1600" alt="Daily Learning Time" src="https://github.com/user-attachments/assets/bf1c5dc8-f4d2-4973-88b0-00ed224580f4" />
+### Vocabulary & Progress
 
-Greetings Screen
+| Add New Word | Progress Dashboard | Vocabulary Dialog |
+|---|---|---|
+| <img src="docs/screenshots/add-word.png" width="200" alt="Add new word"> | <img src="docs/screenshots/progress.png" width="200" alt="Progress dashboard"> | <img src="docs/screenshots/word-dialog.png" width="200" alt="New word dialog"> |
 
-<img width="702" height="1600" alt="Greetings" src="https://github.com/user-attachments/assets/573c0219-55a9-43fb-ba95-2336cb3b89b2" />
+### Personalization
 
-Daily Lessons
+| User Profile | Settings | Daily Learning Goal |
+|---|---|---|
+| <img src="docs/screenshots/profile.png" width="200" alt="User profile"> | <img src="docs/screenshots/settings.png" width="200" alt="Settings"> | <img src="docs/screenshots/daily-goal.png" width="200" alt="Daily learning goal"> |
 
-<img width="702" height="1600" alt="Lessons" src="https://github.com/user-attachments/assets/26b8deb0-1b9e-4d80-9f67-4454aa3a621a" />
+---
 
-Daily Quiz Screen
+## 💡 About the Project
 
-<img width="702" height="1600" alt="Quiz " src="https://github.com/user-attachments/assets/6145e09c-bbd2-4205-81e1-3577ca9d20d9" />
+LinguaFlow is a language-learning application that provides an organized learning experience through lessons, flashcards, quizzes, vocabulary management, and progress tracking.
 
-Progress Screen
+The application allows users to select their target language, choose their proficiency level, establish daily learning goals, and explore learning content through an interactive interface.
 
-<img width="702" height="1600" alt="Practice Screen" src="https://github.com/user-attachments/assets/04d5aa14-c322-4366-b0fb-d2110a6c098f" />
+It combines local data management with Firebase integration to support user authentication and synchronization of selected learning information.
 
-Quiz 
+### 🎯 Problem It Solves
 
-<img width="702" height="1600" alt="Quiz Screen" src="https://github.com/user-attachments/assets/b432752e-3a7a-470e-b7e3-c6f9c2f4caeb" />
+Learning a new language requires consistency, vocabulary practice, and a way to measure progress.
 
-User Profile
-<img width="702" height="1600" alt="Profile Screen" src="https://github.com/user-attachments/assets/4e536584-7772-40d2-b4cc-a253afc12164" />
+LinguaFlow brings these activities together in one application, helping learners organize their study sessions and monitor their improvement.
 
-Settings Screen
+---
 
-<img width="702" height="1600" alt="Setting Screen" src="https://github.com/user-attachments/assets/3c441989-2687-4745-ba5a-9f75ad191c34" />
+## ✨ Key Features
 
+### 🔐 Authentication & Onboarding
+- Email and password registration and login.
+- Forgot password functionality.
+- Remember-me option and password visibility toggle.
+- Google Sign-In integration hook.
+- Target language selection.
+- Proficiency level selection.
+- Daily learning goal configuration.
 
-## Features implemented
+### 🏠 Learning Dashboard
+- Personalized greeting.
+- Daily learning goal progress ring.
+- Learning streak, XP, and vocabulary statistics.
+- Interactive lesson path.
+- Motivational content.
+- Quick access to flashcard practice.
 
-- **Splash screen** with animated logo and auto-navigation
-- **Authentication**: Email/password login & register, forgot password,
-  Google Sign-In hook, remember me, password visibility toggle (Firebase Auth)
-- **Onboarding**: choose target language, proficiency level, daily goal
-- **Home dashboard**: greeting, circular daily-goal ring, streak/XP/words
-  gradient stat cards, Duolingo-style winding lesson path, motivational quote,
-  FAB for a quick flashcard session
-- **Lessons**: category-filterable list (Vocabulary, Grammar, Phrases,
-  Listening, Speaking, Culture), lesson detail with word cards
-  (translation, IPA pronunciation, audio hook, example sentences)
-- **Flashcards**: swipe-style deck with 3D flip animation and a simple
-  spaced-repetition scheduler (Known → review in 7 days, Unknown → 1 day)
-- **Practice / Quizzes**: multiple-choice quiz engine with instant
-  correct/incorrect feedback, XP scoring, and a results screen
-- **Progress**: streaks, total words/lessons/XP, average quiz accuracy,
-  weekly activity bar chart, achievement badges
-- **Vocabulary Bank**: searchable list of every learned word with mastery
-  level (New / Learning / Mastered)
-- **Profile & Settings**: dark mode (persisted via DataStore), notifications,
-  sound effects, units, logout
-- **Offline-first**: Room database is the source of truth; Firestore syncs
-  the user profile and progress for cross-device continuity
+### 📚 Lessons & Vocabulary
+- Categorized lessons:
+  - Vocabulary
+  - Grammar
+  - Phrases
+  - Listening
+  - Speaking
+  - Culture
+- Lesson detail screens.
+- Word translations and IPA pronunciation information.
+- Example sentences.
+- Vocabulary bank with search.
+- Vocabulary mastery levels: New, Learning, and Mastered.
 
-## Tech stack
+### 🧠 Flashcards & Practice
+- Interactive flashcard experience.
+- 3D card-flipping animation.
+- Spaced-repetition scheduling logic.
+- Multiple-choice quizzes.
+- Instant correct and incorrect feedback.
+- XP-based scoring.
+- Quiz results screen.
 
-Kotlin · Jetpack Compose · Material 3 · Navigation Compose · MVVM ·
-Room · Firebase Auth/Firestore · DataStore Preferences · Coroutines/Flow ·
-MPAndroidChart · Lottie-Compose (dependency wired, add `.json` assets as needed)
+### 📊 Learning Progress
+- Daily learning streaks.
+- Total learned words and lessons.
+- XP tracking.
+- Average quiz accuracy.
+- Weekly activity chart.
+- Achievement badges.
 
-## Project structure
+### 👤 Profile & Settings
+- User profile.
+- Dark mode preference.
+- Notification settings.
+- Sound effects preference.
+- Measurement unit preferences.
+- Logout functionality.
 
+### ☁️ Local Storage & Firebase
+- Room database for local application data.
+- Firebase Authentication for account management.
+- Firestore integration for selected profile and progress synchronization.
+- DataStore Preferences for application settings.
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Kotlin | Main programming language |
+| Jetpack Compose | Declarative UI development |
+| Material 3 | Modern Android design system |
+| Navigation Compose | Screen navigation |
+| MVVM | Presentation architecture |
+| ViewModel | UI state management |
+| StateFlow | Reactive state updates |
+| Coroutines | Asynchronous operations |
+| Room Database | Local data persistence |
+| Firebase Authentication | User authentication |
+| Cloud Firestore | Cloud data synchronization |
+| DataStore Preferences | Persistent application preferences |
+| MPAndroidChart | Progress visualization |
+| Lottie Compose | Animation library dependency |
+
+---
+
+## 🏗️ Architecture & Project Structure
+
+The application follows the MVVM architectural pattern, separating UI presentation, state management, and data operations.
+
+### Architecture Overview
+
+```text
+UI Layer
+   |
+   | User interactions
+   v
+ViewModel
+   |
+   | StateFlow / Coroutines
+   v
+Repository
+   |
+   |---------------------|
+   v                     v
+Room Database       Firebase Services
+(Local Storage)     (Cloud Integration)
 ```
+
+### Project Structure
+
+```text
 app/src/main/java/com/linguaflow/app/
+│
 ├── data/
-│   ├── database/       # Room entities, DAOs, AppDatabase
-│   ├── repository/     # Repository pattern over Room + Firebase
-│   ├── firebase/       # FirebaseAuthManager, FirestoreSyncManager
-│   └── SeedData.kt     # First-run demo Spanish course content
-├── di/                 # Lightweight manual AppContainer (no Hilt needed)
-├── navigation/          # NavHost + route definitions
-├── theme/               # Color, Type, Shape, Theme (Material 3)
+│   ├── database/       # Room entities, DAOs and AppDatabase
+│   ├── repository/     # Data access and repository implementations
+│   ├── firebase/       # Firebase authentication and Firestore managers
+│   └── SeedData.kt     # Initial demo learning content
+│
+├── di/                 # Manual dependency container
+│
+├── navigation/         # Navigation routes and NavHost
+│
+├── theme/              # Material 3 colors, typography and shapes
+│
 ├── ui/
-│   ├── components/     # Reusable gradient cards, progress rings, nav bar…
-│   └── screens/        # One package per feature (auth, home, lessons, …)
-├── viewmodel/           # MVVM ViewModels (StateFlow-based)
-└── utils/               # Constants, DataStore PreferencesManager
+│   ├── components/     # Reusable UI components
+│   └── screens/        # Feature-specific screens
+│
+├── viewmodel/          # ViewModels and UI state
+│
+└── utils/              # Constants and DataStore utilities
 ```
 
-## Setup
+---
 
-1. **Firebase**: create a Firebase project, add an Android app with package
-   name `com.linguaflow.app`, download `google-services.json` and replace the
-   placeholder at `app/google-services.json`. Enable **Authentication**
-   (Email/Password + Google) and **Firestore** in the Firebase console.
-2. **Fonts**: see `docs/FONTS.md` — add the 4 Poppins `.ttf` files to
-   `app/src/main/res/font/` (Android resource folders can't ship a README, so
-   the instructions live in `docs/` instead).
-3. **Gradle wrapper jar**: this environment couldn't download the real
-   `gradle-wrapper.jar` binary (no network access to Gradle's servers). Open
-   the project once in Android Studio (it will regenerate the wrapper
-   automatically) — or run `gradle wrapper` locally if you have Gradle
-   installed — before using `./gradlew`.
-4. Open in Android Studio (Hedgehog+ recommended), let Gradle sync, run on an
-   emulator or device (minSdk 24).
+## 🧠 Technical Highlights
 
-## Notes on scope
+### 1. MVVM Architecture
 
-This is a complete, compiling-by-structure MVVM skeleton covering every
-feature area in the brief with real Room/Firebase wiring, not just static
-mockups — screens like Home, Lessons, Flashcards, Quiz, and Progress are
-backed by real ViewModels and a seeded demo Spanish course so the app is
-immediately explorable. A few integration points are intentionally left as
-clearly-commented hooks for you to finish with real credentials/assets:
-Google Sign-In (needs your OAuth client ID), audio playback for
-pronunciation (needs real audio files/URLs), and voice recording for the
-pronunciation-practice screen (needs a speech API of your choice).
+The application separates screen presentation from business and data responsibilities.
+
+ViewModels manage screen state, while repositories coordinate access to local and remote data sources.
+
+### 2. Offline-First Data Management
+
+Room is used as the primary local data source for supported application data.
+
+Firebase Firestore provides cloud synchronization for selected user profile and learning progress information.
+
+### 3. Spaced-Repetition Logic
+
+The flashcard feature uses a simple review scheduling approach:
+
+- Known: schedule the next review after 7 days.
+- Unknown: schedule another review after 1 day.
+
+This provides a basic foundation for repeated vocabulary practice.
+
+### 4. Reactive UI State
+
+Kotlin Coroutines and StateFlow support asynchronous operations and observable ViewModel state.
+
+### 5. Learning Progress Visualization
+
+The progress dashboard presents learning statistics, weekly activity, and achievements to help users monitor their learning journey.
+
+---
+
+## ⚙️ Requirements
+
+- Android Studio Hedgehog or newer.
+- JDK 17.
+- Kotlin.
+- Gradle 8.7.
+- Minimum SDK: 24 (Android 7.0).
+- Compile SDK: 34.
+- Target SDK: 34.
+
+---
+
+## 🚀 How to Build and Run
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/malikawaisabbas7/Language-Learning-App.git
+```
+
+### 2. Configure Firebase
+
+1. Create a project in the Firebase Console.
+2. Register an Android application using package name `com.linguaflow.app`.
+3. Download the `google-services.json` file.
+4. Place it inside the `app/` directory.
+5. Enable Email/Password Authentication.
+6. Configure Cloud Firestore.
+
+Google Sign-In additionally requires the appropriate OAuth configuration and credentials.
+
+### 3. Configure Fonts
+
+Follow the instructions in:
+
+`docs/FONTS.md`
+
+Add the required Poppins font files to:
+
+`app/src/main/res/font/`
+
+### 4. Open in Android Studio
+
+- Open the cloned project.
+- Allow Gradle synchronization to complete.
+- Connect an Android device or start an emulator.
+- Run the application.
+
+**Gradle wrapper note:** The repository currently requires a valid Gradle wrapper JAR. If it is missing from `gradle/wrapper/`, restore it before using `gradlew` or `gradlew.bat`.
+
+---
+
+## 📌 Implementation Status & Scope
+
+LinguaFlow is a feature-rich Android learning application with UI, ViewModel, local persistence, and Firebase integration.
+
+Some features have remaining integration requirements:
+
+| Feature | Current scope |
+|---|---|
+| Email/password authentication | Firebase Auth integration |
+| Google Sign-In | Integration hook; OAuth configuration required |
+| Room database | Local persistence |
+| Firestore | Selected profile and progress synchronization |
+| Flashcard scheduling | Basic spaced-repetition logic |
+| Pronunciation audio | Requires real audio files or URLs |
+| Voice recording | Requires a speech-processing integration |
+| Lottie animations | Dependency included; animation assets required |
+
+The application includes seeded Spanish demo learning content to make the learning experience easier to explore.
+
+---
+
+## 📚 Learning Outcomes
+
+Working on this project provided practical experience with:
+
+- Kotlin-based Android application development.
+- Jetpack Compose and Material 3.
+- MVVM architectural pattern.
+- Room database and local persistence.
+- Firebase Authentication and Firestore.
+- Coroutines and StateFlow.
+- Navigation Compose.
+- DataStore Preferences.
+- Interactive learning experiences and progress tracking.
+
+---
+
+## 👨‍💻 Developer
+
+**Awais Abbas**  
+Android Developer | Kotlin
+
+- [GitHub](https://github.com/malikawaisabbas7)
+- [LinkedIn](https://www.linkedin.com/in/awaisabbas7/)
+- [Portfolio](https://awaisabbas.vercel.app/)
+
+---
+
+## 🤝 Need a Custom Android App Built?
+
+Looking for a native Android application with a modern interface, structured architecture, and reliable functionality?
+
+Feel free to connect with me to discuss your project.
+
+**Built with ❤️ during the CodeAlpha Android Development Internship.**
